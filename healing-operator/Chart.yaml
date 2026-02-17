@@ -1,0 +1,14 @@
+apiVersion: v2
+name: healing-operator
+description: Policy-driven Kubernetes self-healing operator (Python + Kopf)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+kubeVersion: ">=1.24.0-0"
+keywords:
+  - kubernetes
+  - operator
+  - self-healing
+  - observability
+maintainers:
+  - name: fypdemo

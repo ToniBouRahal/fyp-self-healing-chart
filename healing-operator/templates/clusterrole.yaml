@@ -1,0 +1,19 @@
+{{- if .Values.rbac.create }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ include "healing-operator.fullname" . }}
+  labels:
+    app.kubernetes.io/name: {{ include "healing-operator.name" . }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/status", "nodes", "services"]
+    verbs: ["get", "list", "watch", "delete", "patch", "update"]
+  - apiGroups: ["apps"]
+    resources: ["deployments", "deployments/scale"]
+    verbs: ["get", "list", "watch", "patch", "update"]
+  - apiGroups: ["healing.fyp.io"]
+    resources: ["healingpolicies", "healingpolicies/status"]
+    verbs: ["get", "list", "watch", "patch", "update"]
+{{- end }}

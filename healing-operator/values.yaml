@@ -1,0 +1,54 @@
+nameOverride: ""
+fullnameOverride: ""
+
+image:
+  repository: healing-operator
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+serviceAccount:
+  create: true
+  name: ""
+
+rbac:
+  create: true
+
+operator:
+  logLevel: INFO
+  prometheusUrl: http://prometheus.monitoring.svc.cluster.local:9090
+  lokiUrl: http://loki.monitoring.svc.cluster.local:3100
+  timerIntervalSeconds: 30
+
+replicaCount: 1
+
+resources: {}
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+podAnnotations: {}
+
+podSecurityContext: {}
+
+securityContext:
+  allowPrivilegeEscalation: false
+  runAsNonRoot: true
+  runAsUser: 1000
+  capabilities:
+    drop:
+      - ALL
+
+crd:
+  install: true
+
+preflight:
+  enabled: true
+  prometheus:
+    namespace: monitoring
+    serviceName: prometheus
+  loki:
+    namespace: monitoring
+    serviceName: loki

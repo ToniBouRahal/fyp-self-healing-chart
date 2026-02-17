@@ -1,0 +1,14 @@
+{{- if .Values.preflight.enabled }}
+{{- $promNs := .Values.preflight.prometheus.namespace -}}
+{{- $promSvcName := .Values.preflight.prometheus.serviceName -}}
+{{- $lokiNs := .Values.preflight.loki.namespace -}}
+{{- $lokiSvcName := .Values.preflight.loki.serviceName -}}
+{{- $promSvc := lookup "v1" "Service" $promNs $promSvcName -}}
+{{- $lokiSvc := lookup "v1" "Service" $lokiNs $lokiSvcName -}}
+{{- if not $promSvc -}}
+{{- fail (printf "Prometheus service '%s/%s' was not found. Install Prometheus first, then retry Helm install." $promNs $promSvcName) -}}
+{{- end -}}
+{{- if not $lokiSvc -}}
+{{- fail (printf "Loki service '%s/%s' was not found. Install Loki first, then retry Helm install." $lokiNs $lokiSvcName) -}}
+{{- end -}}
+{{- end }}

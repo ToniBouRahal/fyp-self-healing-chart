@@ -1,0 +1,8 @@
+1. Check operator pod status:
+   kubectl get pods -n {{ .Release.Namespace }} -l app.kubernetes.io/instance={{ .Release.Name }}
+
+2. View operator logs:
+   kubectl logs -n {{ .Release.Namespace }} deploy/{{ include "healing-operator.fullname" . }} -f
+
+3. Apply a sample HealingPolicy:
+   kubectl apply -f deploy/sample-app/healingpolicy.yaml
